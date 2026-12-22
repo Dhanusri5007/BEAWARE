@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BEAWARE | AI Deepfake Detection</title>
+
+    <link rel="stylesheet" href="/frontend/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="/" class="brand">
+            <span class="brand-icon">◈</span>
+            <span>BEAWARE</span>
+        </a>
+
+        <div class="nav-label">
+            <span class="status-dot"></span>
+            AI MEDIA VERIFICATION
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-tag">
+                <span>✦</span> AI-POWERED MEDIA PROTECTION
+            </div>
+
+            <h1>
+                Don't Believe<br>
+                Everything You <span>See.</span>
+            </h1>
+
+            <p class="hero-description">
+                Detect potentially manipulated images and videos
+                with AI-powered media analysis.
+            </p>
+
+            <div class="hero-features">
+                <span>✓ Image Analysis</span>
+                <span>✓ Video Analysis</span>
+                <span>✓ AI Detection</span>
+            </div>
+        </section>
+
+        <section class="detector-section" id="detector">
+
+            <div class="section-heading">
+                <div>
+                    <span class="small-label">MEDIA VERIFICATION</span>
+                    <h2>Analyse Your Media</h2>
+                    <p>Upload your file and let AI examine it.</p>
+                </div>
+
+                <div class="secure-label">
+                    <span class="status-dot"></span>
+                    Detection Ready
+                </div>
+            </div>
+
+            <div class="upload-card">
+
+                <div class="mode-selector">
+                    <button class="mode-btn active"
+                            id="imageBtn"
+                            type="button"
+                            onclick="selectType('image')">
+                        <span>▧</span> Image Detection
+                    </button>
+
+                    <button class="mode-btn"
+                            id="videoBtn"
+                            type="button"
+                            onclick="selectType('video')">
+                        <span>▷</span> Video Detection
+                    </button>
+                </div>
+
+                <div class="upload-area">
+                    <div class="upload-icon">⇧</div>
+
+                    <h3>Upload Your Media</h3>
+
+                    <p id="uploadText">
+                        Choose an image from your device
+                    </p>
+
+                    <label for="mediaFile" class="choose-btn">
+                        Choose File
+                    </label>
+
+                    <input type="file"
+                           id="mediaFile"
+                           accept="image/*">
+
+                    <p class="file-note" id="fileName">
+                        Supported formats: JPG, PNG, JPEG
+                    </p>
+                </div>
+
+                <div id="previewContainer" class="preview-container" hidden>
+                    <h3>Media Preview</h3>
+
+                    <img id="imagePreview"
+                         class="media-preview"
+                         alt="Uploaded image preview"
+                         hidden>
+
+                    <video id="videoPreview"
+                           class="media-preview"
+                           controls
+                           hidden>
+                    </video>
+                </div>
+
+                <button class="analyse-btn"
+                        id="analyseBtn"
+                        type="button">
+                    <span>✦</span> Analyse Media
+                </button>
+
+                <div id="result" class="result-box" aria-live="polite">
+                    <div class="result-placeholder">
+                        <span>◈</span>
+                        <p>Your detection results will appear here.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="how-section">
+            <span class="small-label">SIMPLE. SMART. SECURE.</span>
+            <h2>How BEAWARE Works</h2>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">⇧</div>
+                    <h3>Upload</h3>
+                    <p>Select an image or video that you want to analyse.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">✦</div>
+                    <h3>Analyse</h3>
+                    <p>Our AI model examines the uploaded media.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">✓</div>
+                    <h3>Verify</h3>
+                    <p>Review the AI prediction and confidence scores.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="disclaimer">
+            <strong>Important:</strong>
+            BEAWARE provides AI-based screening, not guaranteed proof
+            of authenticity. Results may be incorrect. Always verify
+            important media using additional trusted sources.
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-brand">◈ BEAWARE</div>
+        <p>Stay Alert. Think Smart. Verify Before You Trust.</p>
+        <p class="copyright">
+            © 2026 BEAWARE | AI-Powered Deepfake Detection
+        </p>
+    </footer>
+
+    <script src="/frontend/script.js"></script>
+
+</body>
+</html>

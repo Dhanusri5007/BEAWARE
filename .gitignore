@@ -1,0 +1,13 @@
+
+.venv/
+__pycache__/
+*.pyc
+backend/extracted_frames/
+backend/test.png
+backend/test.mp4
+frontend/uploads/
+uploads/
+*.pt
+*.pth
+*.bin
+.env
