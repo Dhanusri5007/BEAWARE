@@ -16,14 +16,22 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 MODEL_NAME = "hamzenium/ViT-Deepfake-Classifier"
 
-print("Loading AI model...")
+processor = None
+model = None
 
-processor = ViTImageProcessor.from_pretrained(MODEL_NAME)
-model = ViTForImageClassification.from_pretrained(MODEL_NAME)
-model.eval()
+def load_model():
+    global processor, model
 
-print("AI model ready!")
+    if model is None:
+        print("Loading AI model...")
 
+        processor = ViTImageProcessor.from_pretrained(MODEL_NAME)
+        model = ViTForImageClassification.from_pretrained(MODEL_NAME)
+        model.eval()
+
+        print("AI model ready!")
+
+    return processor, model
 
 @app.route("/")
 def home():
@@ -54,6 +62,7 @@ def analyse():
 
     try:
         image = Image.open(file.stream).convert("RGB")
+        processor, model = load_model()
 
         inputs = processor(images=image, return_tensors="pt")
 
@@ -109,6 +118,8 @@ def analyse_video():
         fake_scores = []
         frame_number = 0
         saved_frames = 0
+
+        processor, model = load_model()
 
         while saved_frames < 10:
             success, frame = cap.read()
